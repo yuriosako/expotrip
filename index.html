@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大阪・関西万博旅行プラン</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The application is structured as a single-page app with a tabbed navigation system to switch between Day 1 and Day 2. This design was chosen to simplify navigation and reduce cognitive load, allowing the user to focus on one day's schedule at a time. Within each tab, the itinerary is presented as a visually intuitive vertical timeline. This structure transforms the linear text document into an interactive and easily scannable format, which is more user-friendly for a travel plan. The user flow is simple: select a day and scroll through its timeline of events. -->
+    <!-- Visualization & Content Choices: Report Info: Chronological travel itinerary. -> Goal: Provide a clear, step-by-step guide for each day. -> Viz/Presentation Method: An interactive vertical timeline for each day's schedule, using styled HTML divs and icons (Unicode characters) to represent different activities (e.g., travel, sightseeing, dining). This method was chosen over a plain list for better visual organization and engagement. -> Interaction: Users can switch between Day 1 and Day 2 via clickable tabs. This is managed with vanilla JavaScript to show/hide the relevant content sections. -> Justification: This design makes the schedule easy to follow and visually appealing. The tabbed interface is a standard, intuitive pattern for organizing sequential information, and the timeline format clearly illustrates the flow of events. -> Library/Method: HTML, Tailwind CSS, and vanilla JavaScript. No data visualization libraries like Chart.js were needed as there is no quantitative data to plot. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            left: -0.875rem;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid #f97316;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-orange-600">大阪・関西万博旅行プラン</h1>
+            <p class="mt-4 text-lg text-gray-600">万博前日と当日の2日間で、大阪の魅力を満喫するスペシャルプランです。</p>
+        </header>
+
+        <nav class="flex justify-center mb-8 border-b-2 border-orange-200">
+            <button id="day1-tab" class="day-tab text-lg font-semibold py-4 px-6 -mb-0.5 border-b-4 border-orange-600 text-orange-600">1日目：大阪観光</button>
+            <button id="day2-tab" class="day-tab text-lg font-semibold py-4 px-6 text-gray-500 border-b-4 border-transparent hover:border-orange-300">2日目：万博当日</button>
+        </nav>
+
+        <main>
+            <div id="day1-content">
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-2 text-orange-700">1日目：大阪観光満喫プラン（万博前日）</h2>
+                    <p class="text-gray-600 mb-6">この日は、歴史、絶景、ショッピング、そしてグルメを巡る充実した一日。ホテル「アンドホステル元町イースト」を拠点に、大阪の主要スポットを巡ります。</p>
+                    
+                    <div class="relative pl-8 border-l-4 border-orange-200">
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">10:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">ホテルへ到着 🧳</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">ホテルに到着後、まずは荷物を預けます。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">10:30</p>
+                                <h3 class="ml-4 text-xl font-semibold">大阪城へ移動 🚇</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">地下鉄を利用して、大阪城へ向かいます。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">11:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">大阪城 & 大阪歴史博物館 🏯🏛️</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">大阪城の天守閣からの雄大な景色を楽しみ、城の歴史に触れます。隣接する大阪歴史博物館では、古代から現代までの大阪の歴史を学び、リアルな展示や模型に驚嘆しましょう。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">13:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">ランチタイム 🍽️</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">大阪城公園内の「JO-TERRACE OSAKA」へ。大阪城を眺めながら食事ができる「CROSSFIELD with TERRACE LOUNGE」や、本格イタリアンが楽しめる「Italian Dining NATURA」がおすすめです。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">14:30</p>
+                                <h3 class="ml-4 text-xl font-semibold">あべのハルカスへ移動 🚇</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">電車で日本一高いビルへ向かいます。</p>
+                        </div>
+                         <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">15:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">万博ショップ & 展望台 🛍️🏙️</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">あべのハルカスに到着。まずは2階の万博オフィシャルショップでグッズをチェック。その後、展望台「ハルカス300」で地上300mからの絶景を堪能します。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">18:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">ディナータイム 🍽️</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">あべのハルカス内のダイニングか、ホテルがある難波に戻ってお好み焼き「福太郎 本店」やラーメン「麺屋 丈六」などで大阪グルメを味わいましょう。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">20:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">ホテルチェックイン 🏨</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">ホテルにチェックインし、翌日に備えてゆっくり休みます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day2-content" class="hidden">
+                 <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-2 text-orange-700">2日目：万博当日と帰宅プラン</h2>
+                    <p class="text-gray-600 mb-6">万博のゲートオープンに合わせて早めに行動し、新幹線で福山へ帰るスケジュールです。</p>
+                    
+                    <div class="relative pl-8 border-l-4 border-orange-200">
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">06:30</p>
+                                <h3 class="ml-4 text-xl font-semibold">出発準備 🏨</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">ホテルで朝食を済ませ、荷物をまとめてチェックアウト。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">08:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">万博会場へ移動 🚌</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">地下鉄と万博シャトルバスを利用して、万博会場へ向かいます。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">08:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">ゲート到着 & 待機 ✨</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">ゲートに到着。開場時間の9:00に間に合うよう、早めに並び始めます。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">09:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">万博入場！ 🌐</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">会場内に入ったら、目的のパビリオンや展示を確認し、効率よく回る計画を立てます。人気パビリオンは早い時間に整理券がなくなることもあるため、早めの行動が鍵です。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">09:40</p>
+                                <h3 class="ml-4 text-xl font-semibold">未来の都市パビリオン予約 🏙️</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">予約しておいた「未来の都市パビリオン」に入場します。未来の技術や都市デザインを体験しましょう。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">12:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">ランチタイム 🍽️</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">会場内のレストランやフードコートでランチ。世界各国の料理や、大阪らしいグルメを楽しみましょう。</p>
+                        </div>
+                         <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">13:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">午後の万博散策 🚶</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">様々なイベントやショー、展示を巡り、万博のテーマ「いのち輝く未来社会のデザイン」を感じ取ります。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">17:00</p>
+                                <h3 class="ml-4 text-xl font-semibold">新大阪駅へ移動 🚇</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">万博を後にし、新大阪駅へ向かいます。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                         <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">18:30</p>
+                                <h3 class="ml-4 text-xl font-semibold">新大阪駅に到着 🚉</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">お土産を買い足したり、新幹線に乗る前に早めの夕食をとるのも良いでしょう。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="mb-8 relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">19:00以降</p>
+                                <h3 class="ml-4 text-xl font-semibold">新幹線に乗車 🚄</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">新大阪駅から福山駅へ向かう新幹線（自由席）に乗ります。都合の良い列車を選びましょう。</p>
+                        </div>
+                        <!-- Timeline Item -->
+                        <div class="relative timeline-item">
+                            <div class="flex items-center mb-1">
+                                <p class="bg-orange-600 text-white text-sm font-semibold px-3 py-1 rounded-full">20:30頃</p>
+                                <h3 class="ml-4 text-xl font-semibold">福山駅に到着 🏡</h3>
+                            </div>
+                            <p class="ml-4 pl-10 text-gray-700">福山駅に到着。旅の思い出を胸に帰路につきます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const day1Tab = document.getElementById('day1-tab');
+        const day2Tab = document.getElementById('day2-tab');
+        const day1Content = document.getElementById('day1-content');
+        const day2Content = document.getElementById('day2-content');
+
+        day1Tab.addEventListener('click', () => {
+            day1Content.classList.remove('hidden');
+            day2Content.classList.add('hidden');
+            day1Tab.classList.add('border-orange-600', 'text-orange-600');
+            day1Tab.classList.remove('text-gray-500', 'border-transparent');
+            day2Tab.classList.add('text-gray-500', 'border-transparent');
+            day2Tab.classList.remove('border-orange-600', 'text-orange-600');
+        });
+
+        day2Tab.addEventListener('click', () => {
+            day2Content.classList.remove('hidden');
+            day1Content.classList.add('hidden');
+            day2Tab.classList.add('border-orange-600', 'text-orange-600');
+            day2Tab.classList.remove('text-gray-500', 'border-transparent');
+            day1Tab.classList.add('text-gray-500', 'border-transparent');
+            day1Tab.classList.remove('border-orange-600', 'text-orange-600');
+        });
+    </script>
+</body>
+</html>
